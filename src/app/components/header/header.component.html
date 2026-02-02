@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="brand">
+    <div class="logo-row">
+      <img src="logo.png" alt="SeaFood logo" />
+      <span class="logo">SeaFood</span>
+    </div>
+    <span class="tagline">Fast and efficient, online ordering you must try.</span>
+  </div>
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/cart" routerLinkActive="active">
+      Cart
+      <span class="count">{{ cartCount() }}</span>
+    </a>
+  </nav>
+</header>

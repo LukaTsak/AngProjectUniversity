@@ -1,0 +1,17 @@
+<div class="product-card">
+  <div class="image-wrap">
+    <img [src]="product.image" [alt]="product.name" />
+  </div>
+  <div class="product-info">
+    <h3>{{ product.name }}</h3>
+    <div class="meta">
+      <span>Spiciness: {{ product.spiciness }}</span>
+      <span *ngIf="product.nuts">Nuts</span>
+      <span *ngIf="product.vegeterian">Vegeterian</span>
+    </div>
+    <div class="price-row">
+      <span class="price">${{ product.price }}</span>
+      <button type="button" (click)="addToCart()">Add to cart</button>
+    </div>
+  </div>
+</div>

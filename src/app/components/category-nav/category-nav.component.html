@@ -1,0 +1,17 @@
+<div class="category-nav">
+  <button
+    class="chip"
+    [class.active]="selectedId === null"
+    (click)="selectCategory(null)"
+  >
+    All
+  </button>
+  <button
+    class="chip"
+    *ngFor="let category of categories"
+    [class.active]="selectedId === category.id"
+    (click)="selectCategory(category.id)"
+  >
+    {{ category.name }}
+  </button>
+</div>

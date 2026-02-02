@@ -1,0 +1,42 @@
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Step Ordering</p>
+    <h1>Fast and efficient, online ordering you must try.</h1>
+    <p class="sub">Browse curated Thai favorites, filter by taste, and add to cart in seconds.</p>
+    <div class="hero-meta">
+      <span>Cart items: {{ cartCount() }}</span>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-title">Today’s picks</div>
+    <ul>
+      <li>Fresh salads and bright soups</li>
+      <li>Signature curries with bold spice</li>
+      <li>Vegeterian options ready to go</li>
+    </ul>
+  </div>
+</section>
+
+<section class="controls">
+  <div class="categories">
+    <h2>Categories</h2>
+    <app-category-nav
+      [categories]="categories"
+      [selectedId]="selectedCategoryId"
+      (selected)="onCategorySelected($event)"
+    ></app-category-nav>
+  </div>
+  <app-filter-panel
+    [value]="filterValue"
+    (apply)="onApplyFilters($event)"
+    (reset)="onResetFilters()"
+  ></app-filter-panel>
+</section>
+
+<section class="products">
+  <div class="section-title">
+    <h2>Products</h2>
+    <span>{{ products.length }} items</span>
+  </div>
+  <app-product-grid [products]="products" (add)="onAddToCart($event)"></app-product-grid>
+</section>

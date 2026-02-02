@@ -1,0 +1,19 @@
+<section class="cart-page">
+  <div class="cart-header">
+    <h1>Your Cart</h1>
+    <div class="total">Total: ${{ total() }}</div>
+  </div>
+
+  <div class="cart-items" *ngIf="items().length; else empty">
+    <app-cart-item
+      *ngFor="let item of items()"
+      [item]="item"
+      (remove)="removeItem($event)"
+      (update)="updateItem($event)"
+    ></app-cart-item>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">Your cart is empty. Add items from the homepage.</div>
+  </ng-template>
+</section>

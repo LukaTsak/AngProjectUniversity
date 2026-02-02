@@ -1,0 +1,17 @@
+<div class="cart-item">
+  <img [src]="item.product.image" [alt]="item.product.name" />
+  <div class="info">
+    <h4>{{ item.product.name }}</h4>
+    <div class="qty-row">
+      <span>Quantity</span>
+      <div class="qty-controls">
+        <button type="button" class="ghost" (click)="decrease()">-</button>
+        <span class="qty">{{ item.quantity }}</span>
+        <button type="button" class="ghost" (click)="increase()">+</button>
+      </div>
+    </div>
+    <p>Unit: ${{ item.price }}</p>
+    <p>Total: ${{ item.price * item.quantity }}</p>
+  </div>
+  <button type="button" (click)="removeItem()">Remove</button>
+</div>

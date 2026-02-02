@@ -1,0 +1,11 @@
+<div class="product-grid" *ngIf="products.length; else empty">
+  <app-product-card
+    *ngFor="let product of products"
+    [product]="product"
+    (add)="handleAdd($event)"
+  ></app-product-card>
+</div>
+
+<ng-template #empty>
+  <div class="empty-state">No products match the current filters.</div>
+</ng-template>

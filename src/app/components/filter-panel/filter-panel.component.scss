@@ -1,0 +1,69 @@
+.filter-panel {
+  background: #1b6b6e;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 240px;
+  box-shadow: 0 18px 36px rgba(27, 107, 110, 0.35);
+}
+
+.filter-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.filter-row select {
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #145154;
+  color: #fff;
+}
+
+.filter-row.checkbox {
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #ff6f61;
+  color: #1c2b4a;
+}
+
+button.ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .filter-panel {
+    width: 100%;
+  }
+}

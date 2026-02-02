@@ -1,0 +1,26 @@
+<div class="filter-panel">
+  <div class="filter-title">Filters</div>
+  <label class="filter-row">
+    <span>Spiciness</span>
+    <select [(ngModel)]="localValue.spiciness">
+      <option [ngValue]="null">Any</option>
+      <option [ngValue]="0">0</option>
+      <option [ngValue]="1">1</option>
+      <option [ngValue]="2">2</option>
+      <option [ngValue]="3">3</option>
+      <option [ngValue]="4">4</option>
+    </select>
+  </label>
+  <label class="filter-row checkbox">
+    <input type="checkbox" [(ngModel)]="localValue.noNuts" />
+    <span>No Nuts</span>
+  </label>
+  <label class="filter-row checkbox">
+    <input type="checkbox" [(ngModel)]="localValue.vegeterian" />
+    <span>Vegeterian only</span>
+  </label>
+  <div class="filter-actions">
+    <button type="button" class="ghost" (click)="resetFilters()">Reset</button>
+    <button type="button" class="primary" (click)="applyFilters()">Apply Filter</button>
+  </div>
+</div>
