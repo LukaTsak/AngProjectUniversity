@@ -13,4 +13,35 @@
       <span class="count">{{ cartCount() }}</span>
     </a>
   </nav>
+  <div class="auth-area">
+    <ng-container *ngIf="user(); else loginForm">
+      <div class="user-info">
+        <span class="welcome">Hi, {{ user()?.name }}</span>
+        <span class="email">{{ user()?.email }}</span>
+      </div>
+      <button class="auth-btn ghost" type="button" (click)="logout()">Logout</button>
+    </ng-container>
+    <ng-template #loginForm>
+      <form class="login-form" (ngSubmit)="login()">
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          [(ngModel)]="loginEmail"
+          autocomplete="username"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          [(ngModel)]="loginPassword"
+          autocomplete="current-password"
+          required
+        />
+        <button class="auth-btn" type="submit">Login</button>
+      </form>
+      <span class="error" *ngIf="loginError">{{ loginError }}</span>
+    </ng-template>
+  </div>
 </header>
